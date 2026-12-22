@@ -13,22 +13,18 @@
   "license": "MIT",
   "author": "Frontify <developer@frontify.com>",
   "sideEffects": false,
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
       "default": "./dist/index.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "sanity.json",
-    "src",
-    "v2-incompatible.js"
+    "src"
   ],
   "scripts": {
     "build": "plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
@@ -40,15 +36,14 @@
   },
   "dependencies": {
     "@frontify/frontify-finder": "^3.0.1",
-    "@sanity/incompatible-plugin": "^1.0.5",
-    "@sanity/ui": "^3.0.0"
+    "@sanity/ui": "^3.5.5"
   },
   "devDependencies": {
-    "@sanity/pkg-utils": "^10.0.0",
-    "@sanity/plugin-kit": "^4.0.19",
+    "@sanity/pkg-utils": "^14.3.6",
+    "@sanity/plugin-kit": "^12.2.0",
     "@types/react": "^19.1.8",
-    "@typescript-eslint/eslint-plugin": "^8.37.0",
-    "@typescript-eslint/parser": "^8.37.0",
+    "@typescript-eslint/eslint-plugin": "^8.58.0",
+    "@typescript-eslint/parser": "^8.58.0",
     "eslint": "^9.0.0",
     "eslint-config-prettier": "^10.1.5",
     "eslint-config-sanity": "^7.1.4",
@@ -57,17 +52,30 @@
     "eslint-plugin-react-hooks": "^7.0.0",
     "prettier": "^3.6.2",
     "prettier-plugin-packagejson": "^2.5.18",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "sanity": "^4.0.1",
-    "styled-components": "^6.1.19",
-    "typescript": "^5.8.3"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "react": "^18 || ^19.1.0",
-    "sanity": "^3"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
+  },
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./package.json": "./package.json"
+    }
   }
 }
