@@ -4,7 +4,7 @@
 
 A Sanity plugin that integrates the Frontify Finder, Frontify asset chooser, as a custom asset source, allowing users to select images from Frontify directly within their Sanity Studio.
 
-> This is a **Sanity Studio v3** plugin.
+> This is a **Sanity Studio v6 and v7** plugin.
 
 ## Features
 
@@ -97,8 +97,8 @@ export default defineType({
 
 ## Requirements
 
-- Sanity Studio v3 or later
-- React 18+
+- Sanity Studio v6 (6.27 or later) or v7
+- React 19.2.2+
 
 ## License
 
